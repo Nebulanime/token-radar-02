@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand"><span class="pulse" aria-hidden="true"></span><div><strong>Night Radar</strong><span>Token launch radar &middot; v2</span></div></div>
+    <div class="mast-note" id="mast-note">Sealed snapshot &middot; DefiLlama protocol index</div>
+  </div>
+</header>
+<main id="app" aria-busy="true">
+  <section class="hero">
+    <div>
+      <h1>Every pre-token protocol, ranked by what its token would be worth.</h1>
+      <p class="lede">The watchlist is the floor: protocols with at least $50M of TVL and no token on record. The night radar adds every clean pre-token protocol below that floor. Implied value is this entry&rsquo;s own model claim — not a price, not investment advice.</p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+  </section>
+  <section class="controls" aria-label="Filter the board">
+    <label class="fld">Search<input id="q" type="search" placeholder="Name, slug, chain&hellip;" autocomplete="off"></label>
+    <label class="fld">Category<select id="cat"><option value="all">All categories</option></select></label>
+    <div class="fld"><span class="fld-lab">Scope</span><div class="seg" id="scope" role="group" aria-label="Scope">
+      <button type="button" data-scope="all" aria-pressed="true">All</button>
+      <button type="button" data-scope="watchlist" aria-pressed="false">Watchlist</button>
+      <button type="button" data-scope="early" aria-pressed="false">Early</button>
+    </div></div>
+    <p class="count" id="count"></p>
+  </section>
+  <section class="panel"><div class="tbl-wrap"><table id="board">
+    <caption>Pre-token protocols, strongest implied value first. Select a row for its model and farm plan.</caption>
+    <thead><tr>
+      <th scope="col"><button type="button" data-sort="implied">Rank</button></th>
+      <th scope="col"><button type="button" data-sort="name">Protocol</button></th>
+      <th scope="col"><button type="button" data-sort="tvl">TVL</button></th>
+      <th scope="col"><button type="button" data-sort="chg">7d</button></th>
+      <th scope="col"><button type="button" data-sort="age">Age</button></th>
+      <th scope="col"><button type="button" data-sort="implied">Implied value</button></th>
+      <th scope="col">Status</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></section>
+  <section class="duo">
+    <div class="panel model" id="model-box"></div>
+    <div class="panel" id="mult-box"></div>
+  </section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-title"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
